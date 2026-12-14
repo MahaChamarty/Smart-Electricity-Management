@@ -1,0 +1,11 @@
+# PLACEHOLDER load registry for M1 setup.
+# Restricted classes/zones (server/network rooms, laboratories, medical equipment,
+# lifts, emergency and fire-safety systems) must never enable auto_control_allowed.
+loads:
+  - building: "PLACEHOLDER"
+    floor: "PLACEHOLDER"
+    zone: "PLACEHOLDER"
+    load: "PLACEHOLDER"
+    class: "PLACEHOLDER"
+    rated_power_w: 0.0  # PLACEHOLDER rated power in Watts
+    auto_control_allowed: false

@@ -1,0 +1,19 @@
+# PLACEHOLDER configuration values for M1 environment setup.
+# Replace placeholder fields as datasets and runtime scenarios are configured.
+project_name: "PLACEHOLDER_SMART_ELECTRICITY_MANAGEMENT"
+bin_minutes: 15
+random_seed: 42
+split:
+  train: 0.60
+  val: 0.20
+  test: 0.20
+mqtt:
+  host: "localhost"
+  port: 1883
+  scenario_id: "PLACEHOLDER_SCENARIO_001"
+storage:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  sqlite_path: "data/interim/PLACEHOLDER_emgmt.db"
+timezone: "PLACEHOLDER_UTC"

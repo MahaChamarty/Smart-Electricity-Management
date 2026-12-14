@@ -1,0 +1,21 @@
+# PLACEHOLDER tariff schedule for M1 setup.
+# CU-BEMS is a Bangkok building; any illustrative currency figures must be clearly labelled.
+region: "PLACEHOLDER_REGION"
+consumer_category: "PLACEHOLDER_COMMERCIAL"
+energy_rate: 0.0  # PLACEHOLDER flat energy rate per kWh
+time_of_day_rates:
+  - name: "PLACEHOLDER_OFF_PEAK"
+    start_hour: 22
+    end_hour: 6
+    rate_per_kwh: 0.0
+  - name: "PLACEHOLDER_NORMAL"
+    start_hour: 6
+    end_hour: 18
+    rate_per_kwh: 0.0
+  - name: "PLACEHOLDER_PEAK"
+    start_hour: 18
+    end_hour: 22
+    rate_per_kwh: 0.0
+fixed_charge: 0.0  # PLACEHOLDER fixed monthly charge
+demand_charge_per_kva: 0.0  # PLACEHOLDER demand charge per kVA
+power_factor_assumption: 0.90  # PLACEHOLDER power factor (0 < pf <= 1.0)
