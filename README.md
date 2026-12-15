@@ -25,7 +25,7 @@ tasks.py                 # Cross-platform task runner (setup, test, lint, smoke,
 ## Setup & Installation
 Prerequisites: **Python 3.11** and **Eclipse Mosquitto** (`localhost:1883` for MQTT integration checks).
 ```powershell
-git clone <your-repo-url>
+git clone <https://github.com/MahaChamarty/Smart-Electricity-Management/>
 cd "Smart Electricity Management"
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -67,5 +67,7 @@ To regenerate or retrain the `.joblib` model binaries under `models/` from proce
 - **Tariff & Setpoints:** Currency figures apply an illustrative Maharashtra HT tariff ([config/tariff.yaml](config/tariff.yaml)) to a Bangkok building; working-hour `+2 °C` cooling setback savings (`12%`) assume the US DOE / ASHRAE commercial rule of thumb.
 
 ## Team
-- **Member 1:** `<Name>` — `<Role>`
-- **Member 2:** `<Name>` — `<Role>`
+- **Member 1:** `<Ch.Sri Mahalakshmi>`
+- **Member 2:** `<B.Teja Sri Durga>`
+- **Member 2:** `<V.Hasmitha>`
+- 
