@@ -54,6 +54,89 @@ class StorageConfig(BaseModel):
     sqlite_path: str = Field(min_length=1)
 
 
+class StreamConfig(BaseModel):
+    """Streaming, reorder buffer, and replay timing configuration."""
+
+    reorder_buffer_bins: int = Field(default=2, ge=0)
+    preload_days: int = Field(default=7, ge=0)
+    hero_demo_day: str = Field(default="2019-09-20", min_length=10)
+    scenario_bin_interval_sec: float = Field(default=1.0, gt=0.0)
+
+
+class ControlConfig(BaseModel):
+    """Control safety, override pause, cooldown, retry, and savings parameters."""
+
+    default_approval_mode: str = Field(default="suggest_only")
+    manual_override_pause_minutes: int = Field(default=240, ge=1)
+    cooldown_minutes: int = Field(default=30, ge=0)
+    command_expiry_minutes: int = Field(default=30, ge=1)
+    command_ack_timeout_sec: float = Field(default=2.0, gt=0.0)
+    command_max_retries: int = Field(default=3, ge=0, le=10)
+    camera_zero_consecutive_bins: int = Field(default=2, ge=1)
+    response_delay_bins: int = Field(default=1, ge=0)
+    rebound_share: float = Field(default=0.15, ge=0.0, le=1.0)
+
+    @field_validator("default_approval_mode")
+    @classmethod
+    def _validate_mode(cls, value: str) -> str:
+        allowed = {"suggest_only", "auto_after_hours", "auto_allow_listed"}
+        if value not in allowed:
+            raise ValueError(f"default_approval_mode must be one of {sorted(allowed)}")
+        return value
+
+
+SENSITIVE_AREA_KEYWORDS = (
+    "washroom",
+    "restroom",
+    "toilet",
+    "bath",
+    "changing",
+    "locker",
+    "private",
+    "medical",
+    "clinic",
+    "nurse",
+)
+
+
+class OccupancyConfig(BaseModel):
+    """Privacy-preserving occupancy & optional camera people-counter config."""
+
+    camera_enabled: bool = False
+    opted_in_camera_zones: list[str] = Field(default_factory=list)
+    sensitive_zone_keywords: list[str] = Field(
+        default_factory=lambda: list(SENSITIVE_AREA_KEYWORDS)
+    )
+    camera_confidence_threshold: float = Field(default=0.45, ge=0.05, le=1.0)
+    camera_smoothing_frames: int = Field(default=5, ge=1, le=60)
+    camera_ttl_seconds: float = Field(default=120.0, gt=0.0)
+    camera_debounce_bins: int = Field(default=2, ge=1, le=10)
+
+    @field_validator("opted_in_camera_zones")
+    @classmethod
+    def _reject_sensitive_opt_in(cls, zones: list[str]) -> list[str]:
+        for z in zones:
+            zl = z.lower()
+            for kw in SENSITIVE_AREA_KEYWORDS:
+                if kw in zl:
+                    raise ValueError(
+                        f"Sensitive zone '{z}' matching '{kw}' cannot be opted into camera counting"
+                    )
+        return zones
+
+
+class WeatherConfig(BaseModel):
+    """Open-Meteo live weather & offline cache settings (separate from model features)."""
+
+    bangkok_lat: float = 13.7384
+    bangkok_lon: float = 100.5320
+    delhi_lat: float = 28.5459
+    delhi_lon: float = 77.2732
+    api_timeout_sec: float = Field(default=4.0, gt=0.0)
+    bangkok_cache_path: str = "data/raw/weather/bangkok_open_meteo_2018_2019.json"
+    delhi_cache_path: str = "data/raw/weather/delhi_open_meteo_iblend.json"
+
+
 class SettingsConfig(BaseModel):
     """Top-level project settings validated from config/settings.yaml."""
 
@@ -64,6 +147,10 @@ class SettingsConfig(BaseModel):
     mqtt: MqttConfig
     storage: StorageConfig
     timezone: str = Field(min_length=1)
+    stream: StreamConfig = Field(default_factory=StreamConfig)
+    control: ControlConfig = Field(default_factory=ControlConfig)
+    occupancy: OccupancyConfig = Field(default_factory=OccupancyConfig)
+    weather: WeatherConfig = Field(default_factory=WeatherConfig)
 
 
 class TimeOfDayRate(BaseModel):

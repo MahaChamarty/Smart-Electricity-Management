@@ -1,6 +1,4 @@
-# PLACEHOLDER configuration values for M1 environment setup.
-# Replace placeholder fields as datasets and runtime scenarios are configured.
-project_name: "PLACEHOLDER_SMART_ELECTRICITY_MANAGEMENT"
+project_name: "Smart Electricity Management"
 bin_minutes: 15
 random_seed: 42
 split:
@@ -10,10 +8,50 @@ split:
 mqtt:
   host: "localhost"
   port: 1883
-  scenario_id: "PLACEHOLDER_SCENARIO_001"
+  scenario_id: "cubems_20190920_default"
 storage:
   raw_dir: "data/raw"
   interim_dir: "data/interim"
   processed_dir: "data/processed"
-  sqlite_path: "data/interim/PLACEHOLDER_emgmt.db"
-timezone: "PLACEHOLDER_UTC"
+  sqlite_path: "data/processed/events.db"
+timezone: "Asia/Bangkok"
+stream:
+  reorder_buffer_bins: 2
+  preload_days: 7
+  hero_demo_day: "2019-09-20"
+  scenario_bin_interval_sec: 1.0
+control:
+  default_approval_mode: "suggest_only"
+  manual_override_pause_minutes: 240
+  cooldown_minutes: 30
+  command_expiry_minutes: 30
+  command_ack_timeout_sec: 2.0
+  command_max_retries: 3
+  camera_zero_consecutive_bins: 2
+  response_delay_bins: 1
+  rebound_share: 0.15
+occupancy:
+  camera_enabled: false
+  opted_in_camera_zones:
+    - "Floor6_z1"
+  sensitive_zone_keywords:
+    - "washroom"
+    - "restroom"
+    - "toilet"
+    - "changing"
+    - "locker"
+    - "private"
+    - "medical"
+    - "clinic"
+  camera_confidence_threshold: 0.45
+  camera_smoothing_frames: 5
+  camera_ttl_seconds: 120.0
+  camera_debounce_bins: 2
+weather:
+  bangkok_lat: 13.7384
+  bangkok_lon: 100.5320
+  delhi_lat: 28.5459
+  delhi_lon: 77.2732
+  api_timeout_sec: 4.0
+  bangkok_cache_path: "data/raw/weather/bangkok_open_meteo_2018_2019.json"
+  delhi_cache_path: "data/raw/weather/delhi_open_meteo_iblend.json"

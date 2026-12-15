@@ -51,3 +51,17 @@ def test_invalid_bin_minutes_raises(bad_minutes: float) -> None:
         power_w_to_energy_wh(400.0, bin_minutes=bad_minutes)
     with pytest.raises(ValueError):
         energy_wh_to_avg_power_w(100.0, bin_minutes=bad_minutes)
+
+
+def test_dataset_ingest_unit_normalizations() -> None:
+    # CU-BEMS reports 1-min kW -> stored as W; 15-min mean W -> Wh
+    cubems_kw = pd.Series([1.5, 2.0])
+    cubems_w = kw_to_w(cubems_kw)
+    pd.testing.assert_series_equal(cubems_w, pd.Series([1500.0, 2000.0]))
+    assert power_w_to_energy_wh(float(cubems_w.mean()), bin_minutes=15) == pytest.approx(437.5)
+
+    # BDG2 / LEAD1.0 report hourly kWh -> stored as Wh and hourly average W
+    hourly_kwh = 12.5
+    energy_wh = kwh_to_wh(hourly_kwh)
+    assert energy_wh == pytest.approx(12500.0)
+    assert energy_wh_to_avg_power_w(energy_wh, bin_minutes=60) == pytest.approx(12500.0)

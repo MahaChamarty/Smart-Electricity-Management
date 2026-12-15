@@ -1,0 +1,53 @@
+{
+  "cu_bems": {
+    "rows_15m": 6209509,
+    "loads_count": 120,
+    "zones_count": 33,
+    "quality_1min_counts": {
+      "ok": 86668941,
+      "suspect": 3373325,
+      "missing": 3100590
+    },
+    "outage_1min_rows_sum_across_floors": 104520,
+    "cutoffs": {
+      "train_start": "2018-07-01 00:15:00+07:00",
+      "train_end": "2019-05-26 09:30:00+07:00",
+      "val_end": "2019-09-13 04:45:00+07:00",
+      "test_end": "2020-01-01 00:00:00+07:00"
+    }
+  },
+  "i_blend": {
+    "rows_15m": 1386720,
+    "residual_rows": 143712,
+    "mean_unmetered_residual_w": 143600.23,
+    "cutoffs": {
+      "train_start": "2013-08-10 00:15:00+05:30",
+      "train_end": "2016-03-30 00:00:00+05:30",
+      "val_end": "2017-02-14 00:00:00+05:30",
+      "test_end": "2018-01-01 00:00:00+05:30"
+    }
+  },
+  "support": {
+    "lead1_rows": 1749494,
+    "bdg2_rows": 27684432
+  },
+  "parquet_load_seconds": {
+    "bdg2_hourly_electricity.parquet": 2.561,
+    "bdg2_metadata.parquet": 0.166,
+    "cubems_15min_aggregates.parquet": 0.04,
+    "cubems_15min_features.parquet": 1.595,
+    "cubems_15min_loads.parquet": 1.089,
+    "cubems_1min_display_floor1.parquet": 0.348,
+    "cubems_1min_display_floor2.parquet": 0.189,
+    "cubems_1min_display_floor3.parquet": 0.131,
+    "cubems_1min_display_floor4.parquet": 0.166,
+    "cubems_1min_display_floor5.parquet": 0.151,
+    "cubems_1min_display_floor6.parquet": 0.146,
+    "cubems_1min_display_floor7.parquet": 0.254,
+    "cubems_schedules.parquet": 0.055,
+    "iblend_15min_buildings.parquet": 0.468,
+    "iblend_15min_residual.parquet": 0.032,
+    "iblend_schedules.parquet": 0.027,
+    "lead1_hourly_anomalies.parquet": 0.096
+  }
+}

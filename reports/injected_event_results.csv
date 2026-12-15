@@ -1,0 +1,26 @@
+event_id,is_synthetic,fault_group,fault_type,load_id,date,start_bin,end_bin,duration_bins,injected_magnitude_w,rated_power_w,detected,delay_bins,delay_minutes
+INJ_A_01,True,group_a_rule_targeted,after_hours_ac_on,Floor1_z2_AC1,2019-09-19,2019-09-19 21:15:00+07:00,2019-09-19 21:30:00+07:00,2,54651.03,131550.0,False,,
+INJ_A_02,True,group_a_rule_targeted,after_hours_ac_on,Floor2_z2_AC5,2019-10-18,2019-10-18 21:15:00+07:00,2019-10-18 23:00:00+07:00,8,3008.0,3760.0,True,0.0,0.0
+INJ_A_03,True,group_a_rule_targeted,after_hours_lighting_on,Floor1_z3_Light,2019-09-23,2019-09-23 20:15:00+07:00,2019-09-23 20:30:00+07:00,2,69813.0,232710.0,True,0.0,0.0
+INJ_A_04,True,group_a_rule_targeted,after_hours_lighting_on,Floor2_z3_Light,2019-10-03,2019-10-03 20:15:00+07:00,2019-10-03 21:00:00+07:00,4,2085.0,4170.0,True,0.0,0.0
+INJ_A_05,True,group_a_rule_targeted,after_hours_lighting_on,Floor3_z3_Light,2019-10-15,2019-10-15 20:15:00+07:00,2019-10-15 21:30:00+07:00,6,3457.5,4610.0,True,0.0,0.0
+INJ_A_06_AC,True,group_a_rule_targeted,weekend_zone_ac_light_combo,Floor2_z1_AC1,2019-09-22,2019-09-22 13:15:00+07:00,2019-09-22 14:00:00+07:00,4,30063.99,59610.0,False,,
+INJ_A_07_LT,True,group_a_rule_targeted,weekend_zone_ac_light_combo,Floor2_z1_Light,2019-09-22,2019-09-22 13:15:00+07:00,2019-09-22 14:00:00+07:00,4,7833.0,22380.0,False,,
+INJ_A_08_AC,True,group_a_rule_targeted,weekend_zone_ac_light_combo,Floor2_z2_AC1,2019-10-05,2019-10-05 13:15:00+07:00,2019-10-05 14:00:00+07:00,4,17752.0,50720.0,True,0.0,0.0
+INJ_A_09_LT,True,group_a_rule_targeted,weekend_zone_ac_light_combo,Floor2_z2_Light,2019-10-05,2019-10-05 13:15:00+07:00,2019-10-05 14:00:00+07:00,4,1977.5,5650.0,True,0.0,0.0
+INJ_A_10_AC,True,group_a_rule_targeted,weekend_zone_ac_light_combo,Floor2_z4_AC1,2019-10-13,2019-10-13 13:15:00+07:00,2019-10-13 14:00:00+07:00,4,9166.5,26190.0,True,0.0,0.0
+INJ_A_11_LT,True,group_a_rule_targeted,weekend_zone_ac_light_combo,Floor2_z4_Light,2019-10-13,2019-10-13 13:15:00+07:00,2019-10-13 14:00:00+07:00,4,1319.5,3770.0,True,0.0,0.0
+INJ_A_12,True,group_a_rule_targeted,overnight_standby_high,Floor2_z1_Plug,2019-09-24,2019-09-24 01:15:00+07:00,2019-09-24 02:00:00+07:00,4,3437.0,9820.0,True,0.0,0.0
+INJ_A_13,True,group_a_rule_targeted,overnight_standby_high,Floor3_z4_Plug,2019-10-07,2019-10-07 01:15:00+07:00,2019-10-07 02:30:00+07:00,6,2465.0,4930.0,True,0.0,0.0
+INJ_A_14,True,group_a_rule_targeted,overnight_standby_high,Floor4_z5_Plug,2019-10-18,2019-10-18 01:15:00+07:00,2019-10-18 03:00:00+07:00,8,2041.0,3140.0,True,0.0,0.0
+INJ_B_01,True,group_b_non_rule,stuck_on_load_mid,Floor2_z1_AC1,2019-10-08,2019-10-08 17:15:00+07:00,2019-10-08 19:00:00+07:00,8,26305.99,59610.0,True,3.0,45.0
+INJ_B_02,True,group_b_non_rule,stuck_on_load_mid,Floor2_z4_Light,2019-10-16,2019-10-16 17:15:00+07:00,2019-10-16 19:30:00+07:00,10,1432.6,3770.0,True,6.0,90.0
+INJ_B_03,True,group_b_non_rule,stuck_on_load_mid,Floor2_z2_AC6,2019-10-24,2019-10-24 17:15:00+07:00,2019-10-24 20:00:00+07:00,12,1843.0,4850.0,True,0.0,0.0
+INJ_B_04,True,group_b_non_rule,stuck_on_load_mid,Floor4_z3_Light,2019-11-01,2019-11-01 17:15:00+07:00,2019-11-01 21:00:00+07:00,16,1132.4,2980.0,True,8.0,120.0
+INJ_B_05,True,group_b_non_rule,slow_drift_creeping,Floor2_z2_AC1,2019-10-17,2019-10-17 10:15:00+07:00,2019-10-17 14:00:00+07:00,16,15216.0,50720.0,True,7.0,105.0
+INJ_B_06,True,group_b_non_rule,slow_drift_creeping,Floor3_z5_Plug,2019-10-25,2019-10-25 10:15:00+07:00,2019-10-25 15:00:00+07:00,20,1473.0,4910.0,True,0.0,0.0
+INJ_B_07,True,group_b_non_rule,slow_drift_creeping,Floor2_z2_AC9,2019-11-04,2019-11-04 10:15:00+07:00,2019-11-04 15:30:00+07:00,22,1293.0,4310.0,True,1.0,15.0
+INJ_B_08,True,group_b_non_rule,odd_hours_working_shift,Floor3_z4_Plug,2019-11-05,2019-11-05 10:15:00+07:00,2019-11-05 10:30:00+07:00,2,1232.5,4930.0,True,0.0,0.0
+INJ_B_09,True,group_b_non_rule,odd_hours_working_shift,Floor2_z2_AC6,2019-11-12,2019-11-12 14:15:00+07:00,2019-11-12 14:45:00+07:00,3,1283.69,4850.0,True,0.0,0.0
+INJ_B_10,True,group_b_non_rule,odd_hours_working_shift,Floor5_z1_Plug,2019-11-19,2019-11-19 13:15:00+07:00,2019-11-19 14:00:00+07:00,4,1917.5,7670.0,True,0.0,0.0
+INJ_B_11,True,group_b_non_rule,odd_hours_working_shift,Floor3_z2_AC1,2019-11-26,2019-11-26 11:15:00+07:00,2019-11-26 12:30:00+07:00,6,14767.5,59070.0,True,0.0,0.0

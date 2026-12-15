@@ -1,0 +1,9 @@
+scope,n_events,detected_events,recall,precision,false_alarms_per_day,mean_delay_bins,mean_delay_minutes,notes
+cubems_clean_val_days,111,30,,,0.2703,,,Calibrated threshold FA/day across 120 loads on 111 clean val days
+cubems_clean_test_days,106,100,,,0.9434,,,All detector alerts on 106 clean test days (note: includes genuine natural waste/after-hours episodes; threshold-only=0.59/day)
+cubems_natural_test_alerts,102,54,,,0.9358,,,"Natural episodes: total=102, waste=54, unusual_but_plausible=48"
+cubems_injected_group_a_rule_targeted,14,11,0.7857,,,0.0,0.0,"fault types: ['after_hours_ac_on', 'after_hours_lighting_on', 'overnight_standby_high', 'weekend_zone_ac_light_combo']"
+cubems_injected_group_b_non_rule,11,11,1.0,,,2.27,34.1,"fault types: ['odd_hours_working_shift', 'slow_drift_creeping', 'stuck_on_load_mid']"
+cubems_injected_all,25,22,0.88,,,1.14,17.0,All synthetic faults combined (Group A + Group B)
+lead1_hourly_2h_persistence,6610,3242,0.4905,0.0932,,,,"200 buildings hourly test split (2h persistence), F1=0.1567"
+lead1_hourly_1h_point,6610,3347,0.5064,0.0884,,,,"200 buildings hourly test split (1h point + IForest + CUSUM), F1=0.1506"

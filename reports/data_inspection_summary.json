@@ -1,0 +1,510 @@
+{
+  "cu_bems": {
+    "time_range": [
+      "2018-07-01 00:00:00",
+      "2019-12-31 23:59:00"
+    ],
+    "timezone": "Asia/Bangkok (UTC+07:00, naive local timestamps verified by peak hour)",
+    "sampling_interval": "1 minute",
+    "units": {
+      "power_cols": "kW",
+      "temp": "degC",
+      "rh": "RH%",
+      "lux": "lux"
+    },
+    "floors": 7,
+    "zones": 33,
+    "total_load_columns": 120,
+    "total_sensor_columns": 72,
+    "zone_load_breakdown": {
+      "Floor1_z1": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor1_z2": {
+        "ac": 4,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor1_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor1_z4": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 0
+      },
+      "Floor2_z1": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor2_z2": {
+        "ac": 14,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor2_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor2_z4": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor3_z1": {
+        "ac": 4,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor3_z2": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor3_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor3_z4": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor3_z5": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor4_z1": {
+        "ac": 4,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor4_z2": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor4_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor4_z4": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor4_z5": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor5_z1": {
+        "ac": 4,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor5_z2": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor5_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor5_z4": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor5_z5": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor6_z1": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor6_z2": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor6_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor6_z4": {
+        "ac": 4,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor6_z5": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor7_z1": {
+        "ac": 4,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor7_z2": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor7_z3": {
+        "ac": 0,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor7_z4": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      },
+      "Floor7_z5": {
+        "ac": 1,
+        "lighting": 1,
+        "plug": 1
+      }
+    },
+    "floor_stats": [
+      {
+        "floor": 1,
+        "rows": 790560,
+        "expected_rows_1min": 790560,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "load_columns": 11,
+        "sensor_columns": 0,
+        "missing_cell_pct": 0.569,
+        "negative_cells": 0,
+        "peak_floor_kw": 4794.33,
+        "mean_floor_kw": 106.232
+      },
+      {
+        "floor": 2,
+        "rows": 790560,
+        "expected_rows_1min": 790560,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "load_columns": 24,
+        "sensor_columns": 12,
+        "missing_cell_pct": 0.636,
+        "negative_cells": 0,
+        "peak_floor_kw": 146.81,
+        "mean_floor_kw": 27.732
+      },
+      {
+        "floor": 3,
+        "rows": 790560,
+        "expected_rows_1min": 790560,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "load_columns": 17,
+        "sensor_columns": 12,
+        "missing_cell_pct": 9.173,
+        "negative_cells": 0,
+        "peak_floor_kw": 560.38,
+        "mean_floor_kw": 20.904
+      },
+      {
+        "floor": 4,
+        "rows": 790560,
+        "expected_rows_1min": 790560,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "load_columns": 17,
+        "sensor_columns": 12,
+        "missing_cell_pct": 8.592,
+        "negative_cells": 0,
+        "peak_floor_kw": 257.09,
+        "mean_floor_kw": 20.993
+      },
+      {
+        "floor": 5,
+        "rows": 790560,
+        "expected_rows_1min": 790560,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "load_columns": 17,
+        "sensor_columns": 12,
+        "missing_cell_pct": 2.538,
+        "negative_cells": 0,
+        "peak_floor_kw": 222.78,
+        "mean_floor_kw": 21.008
+      },
+      {
+        "floor": 6,
+        "rows": 689128,
+        "expected_rows_1min": 689128,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 1,
+        "duplicate_timestamps": 0,
+        "load_columns": 17,
+        "sensor_columns": 12,
+        "missing_cell_pct": 0.235,
+        "negative_cells": 0,
+        "peak_floor_kw": 166.2,
+        "mean_floor_kw": 21.665
+      },
+      {
+        "floor": 7,
+        "rows": 790560,
+        "expected_rows_1min": 790560,
+        "missing_timestamps": 0,
+        "invalid_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "load_columns": 17,
+        "sensor_columns": 12,
+        "missing_cell_pct": 1.296,
+        "negative_cells": 0,
+        "peak_floor_kw": 165.62,
+        "mean_floor_kw": 28.672
+      }
+    ],
+    "total_duplicate_timestamps": 0,
+    "overall_missing_cell_pct": 3.329,
+    "total_negative_cells": 0,
+    "whole_building_zero_minutes": 773,
+    "building_peak_kw": 5288.68,
+    "work_hours_mean_kw": 451.38,
+    "after_hours_mean_kw": 139.03,
+    "weekday_peak_hour_local": 8,
+    "weekday_trough_hour_local": 3,
+    "top_after_hours_weekday_dates": [
+      {
+        "date": "2018-08-17",
+        "mean_after_hours_kw": 233.55
+      },
+      {
+        "date": "2018-08-16",
+        "mean_after_hours_kw": 216.82
+      },
+      {
+        "date": "2018-08-10",
+        "mean_after_hours_kw": 210.64
+      },
+      {
+        "date": "2018-10-05",
+        "mean_after_hours_kw": 205.44
+      },
+      {
+        "date": "2018-07-06",
+        "mean_after_hours_kw": 196.06
+      }
+    ],
+    "has_backup_power_or_voltage": false,
+    "has_recorded_occupancy": false,
+    "has_building_main_meter": false
+  },
+  "i_blend": {
+    "time_range_buildings": [
+      "2013-08-10 00:00:00+05:30",
+      "2017-12-31 23:59:00+05:30"
+    ],
+    "time_range_transformers": [
+      "2013-11-26 00:00:00+05:30",
+      "2017-12-31 23:59:00+05:30"
+    ],
+    "timezone": "Asia/Kolkata (UTC+05:30 from UNIX epoch)",
+    "sampling_interval_energy": "1 minute",
+    "sampling_interval_occupancy": "10 minutes",
+    "units": {
+      "power": "W",
+      "voltage": "V",
+      "current": "A",
+      "frequency": "Hz",
+      "power_factor": "unitless"
+    },
+    "building_meters": [
+      "Academic",
+      "Boys_main",
+      "Boys_backup",
+      "Facilities",
+      "Girls_main",
+      "Girls_backup",
+      "Lecture",
+      "Library",
+      "Mess"
+    ],
+    "transformer_meters": [
+      "transfomer_1",
+      "transfomer_2",
+      "transfomer_3"
+    ],
+    "detail_columns_sample": [
+      "timestamp",
+      "power",
+      "current",
+      "voltage",
+      "frequency",
+      "power_factor"
+    ],
+    "has_ups_backup_meters": [
+      "boys_hostel_ups",
+      "girls_hostel_ups"
+    ],
+    "has_voltage_and_pf": true,
+    "building_missing_pct": {
+      "Academic": 1.78,
+      "Boys_main": 27.66,
+      "Boys_backup": 26.94,
+      "Facilities": 11.32,
+      "Girls_main": 28.46,
+      "Girls_backup": 0.43,
+      "Lecture": 1.79,
+      "Library": 25.83,
+      "Mess": 12.87
+    },
+    "transformer_overlap_rows": 2031118,
+    "mean_transformer_total_w": 235832.04,
+    "mean_metered_buildings_w": 99657.81,
+    "mean_unmetered_residual_w": 136174.23,
+    "mean_unmetered_share_pct": 57.74,
+    "occupancy": {
+      "ACB": {
+        "rows": 179701,
+        "start": "2014-02-16 00:20:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 78.37,
+        "max_count": 505.0
+      },
+      "BH": {
+        "rows": 179849,
+        "start": "2014-02-16 00:10:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 222.14,
+        "max_count": 614.0
+      },
+      "DB": {
+        "rows": 178427,
+        "start": "2014-02-16 00:30:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 58.48,
+        "max_count": 340.0
+      },
+      "GH": {
+        "rows": 179681,
+        "start": "2014-02-16 00:20:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 95.73,
+        "max_count": 275.0
+      },
+      "LB": {
+        "rows": 173006,
+        "start": "2014-02-16 00:20:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 41.72,
+        "max_count": 498.0
+      },
+      "LCB": {
+        "rows": 151516,
+        "start": "2014-02-16 01:50:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 39.89,
+        "max_count": 498.0
+      },
+      "SRB": {
+        "rows": 157649,
+        "start": "2014-07-10 12:00:00+05:30",
+        "end": "2017-11-03 23:50:00+05:30",
+        "mean_count": 6.63,
+        "max_count": 47.0
+      }
+    },
+    "calendar_rows": 1614,
+    "calendar_date_range": [
+      "2013-08-01",
+      "2017-12-31"
+    ],
+    "calendar_activities": {
+      "L": 913,
+      "H": 701
+    }
+  },
+  "bdg2": {
+    "time_range": [
+      "2016-01-01 00:00:00",
+      "2017-12-31 23:00:00"
+    ],
+    "sampling_interval": "1 hour",
+    "units": "kWh (per hourly bin, equivalent to mean kW)",
+    "electricity_meters_count": 1578,
+    "metadata_buildings_count": 1636,
+    "sites_count": 19,
+    "primary_space_usages": {
+      "Education": 617,
+      "Office": 307,
+      "Entertainment/public assembly": 204,
+      "Lodging/residential": 168,
+      "Public services": 166,
+      "Other": 29,
+      "Healthcare": 29,
+      "Parking": 24,
+      "Warehouse/storage": 15,
+      "Manufacturing/industrial": 13
+    },
+    "sqm_non_null_pct": 100.0,
+    "weather_rows": 331166,
+    "raw_missing_pct": 4.74,
+    "cleaned_missing_pct": 8.93
+  },
+  "lead1": {
+    "rows": 1749494,
+    "buildings_count": 200,
+    "time_range": [
+      "2016-01-01 00:00:00",
+      "2016-12-31 23:00:00"
+    ],
+    "sampling_interval": "1 hour",
+    "units": "kWh (hourly ASHRAE GEPIII meter_reading)",
+    "missing_meter_reading_pct": 6.15,
+    "anomaly_count": 37296,
+    "anomaly_rate_pct": 2.132
+  },
+  "open_meteo": {
+    "bangkok_open_meteo_2018_2019.json": {
+      "timezone": "Asia/Bangkok",
+      "latitude": 13.743409,
+      "longitude": 100.495865,
+      "hours": 13176,
+      "start": "2018-07-01T00:00",
+      "end": "2019-12-31T23:00",
+      "missing_temp_count": 0,
+      "temp_min_c": 16.7,
+      "temp_max_c": 38.8
+    },
+    "delhi_open_meteo_iblend.json": {
+      "timezone": "Asia/Kolkata",
+      "latitude": 28.576448,
+      "longitude": 77.28929,
+      "hours": 38520,
+      "start": "2013-08-10T00:00",
+      "end": "2017-12-31T23:00",
+      "missing_temp_count": 0,
+      "temp_min_c": 3.2,
+      "temp_max_c": 44.8
+    }
+  }
+}

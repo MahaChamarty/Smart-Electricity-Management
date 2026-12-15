@@ -1,21 +1,22 @@
-# PLACEHOLDER tariff schedule for M1 setup.
-# CU-BEMS is a Bangkok building; any illustrative currency figures must be clearly labelled.
-region: "PLACEHOLDER_REGION"
-consumer_category: "PLACEHOLDER_COMMERCIAL"
-energy_rate: 0.0  # PLACEHOLDER flat energy rate per kWh
+# Illustrative Commercial HT Tariff Schedule (M5).
+# Note: CU-BEMS is a Bangkok building; INR figures below are illustrative for
+# commercial tariff demonstration, with kWh and peak kW as primary results.
+region: "Maharashtra, India (Illustrative Commercial HT)"
+consumer_category: "HT-II Commercial (Illustrative)"
+energy_rate: 8.50  # Illustrative flat fallback energy rate (INR/kWh)
 time_of_day_rates:
-  - name: "PLACEHOLDER_OFF_PEAK"
+  - name: "OFF_PEAK"
     start_hour: 22
     end_hour: 6
-    rate_per_kwh: 0.0
-  - name: "PLACEHOLDER_NORMAL"
+    rate_per_kwh: 6.80
+  - name: "NORMAL"
     start_hour: 6
     end_hour: 18
-    rate_per_kwh: 0.0
-  - name: "PLACEHOLDER_PEAK"
+    rate_per_kwh: 8.50
+  - name: "PEAK"
     start_hour: 18
     end_hour: 22
-    rate_per_kwh: 0.0
-fixed_charge: 0.0  # PLACEHOLDER fixed monthly charge
-demand_charge_per_kva: 0.0  # PLACEHOLDER demand charge per kVA
-power_factor_assumption: 0.90  # PLACEHOLDER power factor (0 < pf <= 1.0)
+    rate_per_kwh: 10.50
+fixed_charge: 500.0  # Illustrative monthly fixed demand/meter charge (INR/month)
+demand_charge_per_kva: 350.0  # Illustrative monthly demand charge (INR/kVA/month)
+power_factor_assumption: 0.90  # Assumed power factor (0 < pf <= 1.0)

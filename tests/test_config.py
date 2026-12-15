@@ -8,14 +8,16 @@ from pydantic import ValidationError
 from emgmt.config import LoadEntry, SplitConfig, load_app_config
 
 
-def test_load_default_placeholder_configs() -> None:
+def test_load_app_configs_and_registry_rules() -> None:
     cfg = load_app_config(Path("config"))
     assert cfg.settings.bin_minutes == 15
     assert cfg.settings.random_seed == 42
     assert cfg.settings.mqtt.port == 1883
     assert cfg.tariff.power_factor_assumption == pytest.approx(0.90)
-    assert len(cfg.registry.loads) == 1
-    assert cfg.registry.loads[0].auto_control_allowed is False
+    assert len(cfg.registry.loads) >= 1
+    for entry in cfg.registry.loads:
+        if entry.load_class == "plug":
+            assert entry.auto_control_allowed is False
 
 
 def test_split_must_sum_to_one() -> None:

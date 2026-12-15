@@ -4,11 +4,14 @@ Usage:
     python tasks.py <target>
 
 Targets:
-    setup  Ensure workspace directories exist and install Python requirements
-    test   Run pytest suite
-    lint   Run ruff linter
-    smoke  Run end-to-end M1 smoke test (Parquet, MQTT, Streamlit)
-    run    Placeholder for full pipeline run (implemented in later milestones)
+    setup        Ensure workspace directories exist and install Python requirements
+    test         Run pytest suite
+    lint         Run ruff linter
+    smoke        Run end-to-end M1 smoke test (Parquet, MQTT, Streamlit)
+    run-backend  Start Mosquitto check, model service, action engine, and scenario replayer
+    run          Start full stack (broker, live daemon, action engine, Streamlit dashboard)
+    demo         Start full stack directly on the chosen hero demo scenario (2019-09-20)
+    stop         Stop all processes started by `run` or `demo`
 """
 
 from __future__ import annotations
@@ -66,16 +69,49 @@ def cmd_test() -> int:
 
 
 def cmd_lint() -> int:
-    return _run([str(_venv_python()), "-m", "ruff", "check", "src", "tests", "scripts", "tasks.py"])
+    return _run(
+        [
+            str(_venv_python()),
+            "-m",
+            "ruff",
+            "check",
+            "src",
+            "tests",
+            "scripts",
+            "dashboard",
+            "tasks.py",
+        ]
+    )
 
 
 def cmd_smoke() -> int:
     return _run([str(_venv_python()), str(ROOT_DIR / "scripts" / "smoke_test.py")])
 
 
-def cmd_run() -> int:
-    print("Placeholder: full pipeline `run` target will be wired in later milestones.")
-    return 0
+def cmd_run_backend(extra_args: list[str] | None = None) -> int:
+    cmd = [str(_venv_python()), str(ROOT_DIR / "scripts" / "run_backend.py")]
+    if extra_args:
+        cmd.extend(extra_args)
+    return _run(cmd)
+
+
+def cmd_run(extra_args: list[str] | None = None) -> int:
+    cmd = [str(_venv_python()), str(ROOT_DIR / "scripts" / "run_all.py")]
+    if extra_args:
+        cmd.extend(extra_args)
+    return _run(cmd)
+
+
+def cmd_demo(extra_args: list[str] | None = None) -> int:
+    """Start full stack directly on the chosen hero demo scenario (2019-09-20)."""
+    cmd = [str(_venv_python()), str(ROOT_DIR / "scripts" / "run_all.py"), "--day", "2019-09-20"]
+    if extra_args:
+        cmd.extend(extra_args)
+    return _run(cmd)
+
+
+def cmd_stop() -> int:
+    return _run([str(_venv_python()), str(ROOT_DIR / "scripts" / "stop_all.py")])
 
 
 TARGETS = {
@@ -83,14 +119,23 @@ TARGETS = {
     "test": cmd_test,
     "lint": cmd_lint,
     "smoke": cmd_smoke,
+    "run-backend": cmd_run_backend,
     "run": cmd_run,
+    "demo": cmd_demo,
+    "stop": cmd_stop,
 }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Project task runner")
     parser.add_argument("target", choices=sorted(TARGETS.keys()), help="Task target to execute")
-    args = parser.parse_args()
+    args, extra = parser.parse_known_args()
+    if args.target == "run-backend":
+        return cmd_run_backend(extra)
+    if args.target == "run":
+        return cmd_run(extra)
+    if args.target == "demo":
+        return cmd_demo(extra)
     return TARGETS[args.target]()
 
 

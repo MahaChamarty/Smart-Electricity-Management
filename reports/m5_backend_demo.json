@@ -1,0 +1,71 @@
+{
+  "scenario_id": "cubems_20190920_auto_after_hours",
+  "demo_day": "2019-09-20",
+  "demo_day_note": "Chosen hero day (2019-09-20) from M4 natural waste analysis.",
+  "approval_mode": "auto_after_hours",
+  "replay": {
+    "scenario_id": "cubems_20190920_auto_after_hours",
+    "mode": "scenario",
+    "start_ts": "2019-09-20T00:00:00+07:00",
+    "end_ts": "2019-09-20T23:45:00+07:00",
+    "n_bins": 96,
+    "n_messages": 11520
+  },
+  "mqtt_messages_logged": 11530,
+  "telemetry_rows": 11520,
+  "alerts_count": 5,
+  "waste_alerts_count": 3,
+  "commands_count": 1,
+  "suggestions_count": 0,
+  "savings": {
+    "recorded_kwh": 6279.564,
+    "recorded_peak_kw": 625.036,
+    "recorded_bill": {
+      "energy_cost": 53991.89,
+      "demand_cost": 243069.43,
+      "fixed_cost": 500.0,
+      "total_bill": 297561.31,
+      "peak_kw": 625.036
+    },
+    "scenarios": {
+      "100%": {
+        "acceptance": 1.0,
+        "with_action_kwh": 6272.694,
+        "saved_kwh": 6.87,
+        "saved_pct": 0.11,
+        "with_action_peak_kw": 625.036,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 297489.18,
+        "estimated_bill_savings": 72.13
+      },
+      "50%": {
+        "acceptance": 0.5,
+        "with_action_kwh": 6276.129,
+        "saved_kwh": 3.435,
+        "saved_pct": 0.05,
+        "with_action_peak_kw": 625.036,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 297525.25,
+        "estimated_bill_savings": 36.06
+      },
+      "25%": {
+        "acceptance": 0.25,
+        "with_action_kwh": 6277.846,
+        "saved_kwh": 1.718,
+        "saved_pct": 0.03,
+        "with_action_peak_kw": 625.036,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 297543.28,
+        "estimated_bill_savings": 18.03
+      }
+    },
+    "natural_waste_alert_bins": 3,
+    "response_delay_bins": 1,
+    "rebound_share": 0.15,
+    "region": "Maharashtra, India (Illustrative Commercial HT)",
+    "consumer_category": "HT-II Commercial (Illustrative)",
+    "power_factor_assumption": 0.9,
+    "setpoint_assumption": "+2 degC cooling setback assumes 12% power reduction (~6% per degC), citing US DOE / ASHRAE commercial thermostat setback rule of thumb.",
+    "honesty_note": "Illustrative currency figures (CU-BEMS is a Bangkok building); kWh and peak kW are primary results; no extrapolation beyond recorded period."
+  }
+}

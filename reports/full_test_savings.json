@@ -1,0 +1,193 @@
+{
+  "n_test_days": 109,
+  "test_start": "2019-09-15T00:15:00+07:00",
+  "test_end": "2020-01-01T00:00:00+07:00",
+  "natural_episodes_total": 102,
+  "natural_waste_episodes": 54,
+  "natural_alerts_total_bins": 503,
+  "natural_waste_alert_bins": 169,
+  "auto_after_hours": {
+    "recorded_kwh": 559724.062,
+    "recorded_peak_kw": 799.293,
+    "recorded_bill": {
+      "energy_cost": 4741816.64,
+      "demand_cost": 1148743.56,
+      "fixed_cost": 2500.0,
+      "total_bill": 5893060.2,
+      "peak_kw": 799.293
+    },
+    "scenarios": {
+      "100%": {
+        "acceptance": 1.0,
+        "with_action_kwh": 557672.5,
+        "saved_kwh": 2051.562,
+        "saved_pct": 0.37,
+        "with_action_peak_kw": 799.293,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 5876536.28,
+        "estimated_bill_savings": 16523.92
+      },
+      "50%": {
+        "acceptance": 0.5,
+        "with_action_kwh": 558698.312,
+        "saved_kwh": 1025.75,
+        "saved_pct": 0.18,
+        "with_action_peak_kw": 799.293,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 5884798.24,
+        "estimated_bill_savings": 8261.96
+      },
+      "25%": {
+        "acceptance": 0.25,
+        "with_action_kwh": 559211.188,
+        "saved_kwh": 512.875,
+        "saved_pct": 0.09,
+        "with_action_peak_kw": 799.293,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 5888929.22,
+        "estimated_bill_savings": 4130.98
+      }
+    },
+    "natural_waste_alert_bins": 169,
+    "response_delay_bins": 1,
+    "rebound_share": 0.15,
+    "region": "Maharashtra, India (Illustrative Commercial HT)",
+    "consumer_category": "HT-II Commercial (Illustrative)",
+    "power_factor_assumption": 0.9,
+    "setpoint_assumption": "+2 degC cooling setback assumes 12% power reduction (~6% per degC), citing US DOE / ASHRAE commercial thermostat setback rule of thumb.",
+    "honesty_note": "Illustrative currency figures (CU-BEMS is a Bangkok building); kWh and peak kW are primary results; no extrapolation beyond recorded period.",
+    "commands_issued": 33,
+    "suggestions_count": 86
+  },
+  "auto_allow_listed": {
+    "recorded_kwh": 559724.062,
+    "recorded_peak_kw": 799.293,
+    "recorded_bill": {
+      "energy_cost": 4741816.64,
+      "demand_cost": 1148743.56,
+      "fixed_cost": 2500.0,
+      "total_bill": 5893060.2,
+      "peak_kw": 799.293
+    },
+    "scenarios": {
+      "100%": {
+        "acceptance": 1.0,
+        "with_action_kwh": 557672.5,
+        "saved_kwh": 2051.562,
+        "saved_pct": 0.37,
+        "with_action_peak_kw": 799.293,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 5876536.28,
+        "estimated_bill_savings": 16523.92
+      },
+      "50%": {
+        "acceptance": 0.5,
+        "with_action_kwh": 558698.312,
+        "saved_kwh": 1025.75,
+        "saved_pct": 0.18,
+        "with_action_peak_kw": 799.293,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 5884798.24,
+        "estimated_bill_savings": 8261.96
+      },
+      "25%": {
+        "acceptance": 0.25,
+        "with_action_kwh": 559211.188,
+        "saved_kwh": 512.875,
+        "saved_pct": 0.09,
+        "with_action_peak_kw": 799.293,
+        "peak_kw_reduction": 0.0,
+        "with_action_bill": 5888929.22,
+        "estimated_bill_savings": 4130.98
+      }
+    },
+    "natural_waste_alert_bins": 169,
+    "response_delay_bins": 1,
+    "rebound_share": 0.15,
+    "region": "Maharashtra, India (Illustrative Commercial HT)",
+    "consumer_category": "HT-II Commercial (Illustrative)",
+    "power_factor_assumption": 0.9,
+    "setpoint_assumption": "+2 degC cooling setback assumes 12% power reduction (~6% per degC), citing US DOE / ASHRAE commercial thermostat setback rule of thumb.",
+    "honesty_note": "Illustrative currency figures (CU-BEMS is a Bangkok building); kWh and peak kW are primary results; no extrapolation beyond recorded period.",
+    "commands_issued": 33,
+    "suggestions_count": 86
+  },
+  "training_baseline": {
+    "source_period": "2018-07-01 to 2019-05-26",
+    "train_start": "2018-07-01T00:15:00+07:00",
+    "train_end": "2019-05-26T09:30:00+07:00",
+    "n_days": 330,
+    "mean_daily_kwh": 5824.79,
+    "monthly_equiv_kwh": 174743.85,
+    "peak_kw": 891.62,
+    "mean_monthly_bill": 1783021.97,
+    "region": "Maharashtra, India (Illustrative Commercial HT)",
+    "consumer_category": "HT-II Commercial (Illustrative)"
+  },
+  "test_budget": {
+    "test_period": "2019-09-13 to 2020-01-01",
+    "n_test_days": 111,
+    "test_mean_daily_kwh": 5134.83,
+    "test_peak_kw": 799.29,
+    "test_total_bill": 5980594.77,
+    "baseline_mean_daily_kwh": 5824.79,
+    "baseline_peak_kw": 891.62,
+    "daily_kwh_vs_baseline_pct": -11.85,
+    "peak_kw_vs_baseline_pct": -10.36,
+    "region": "Maharashtra, India (Illustrative Commercial HT)",
+    "consumer_category": "HT-II Commercial (Illustrative)",
+    "power_factor_assumption": 0.9
+  },
+  "test_monthly_bills": [
+    {
+      "month": "2019-09",
+      "days": 18,
+      "total_kwh": 99645.62,
+      "peak_kw": 780.371,
+      "energy_cost": 846806.26,
+      "demand_cost": 303477.73,
+      "fixed_cost": 500.0,
+      "total_bill": 1150783.99
+    },
+    {
+      "month": "2019-10",
+      "days": 31,
+      "total_kwh": 178443.56,
+      "peak_kw": 799.293,
+      "energy_cost": 1511035.51,
+      "demand_cost": 310836.02,
+      "fixed_cost": 500.0,
+      "total_bill": 1822371.53
+    },
+    {
+      "month": "2019-11",
+      "days": 30,
+      "total_kwh": 153889.62,
+      "peak_kw": 636.896,
+      "energy_cost": 1304479.66,
+      "demand_cost": 247681.78,
+      "fixed_cost": 500.0,
+      "total_bill": 1552661.44
+    },
+    {
+      "month": "2019-12",
+      "days": 31,
+      "total_kwh": 137963.66,
+      "peak_kw": 641.609,
+      "energy_cost": 1166867.04,
+      "demand_cost": 249514.49,
+      "fixed_cost": 500.0,
+      "total_bill": 1416881.53
+    },
+    {
+      "month": "2020-01",
+      "days": 1,
+      "total_kwh": 23.94,
+      "peak_kw": 95.743,
+      "energy_cost": 162.76,
+      "demand_cost": 37233.52,
+      "fixed_cost": 500.0,
+      "total_bill": 37896.28
+    }
+  ]
+}
