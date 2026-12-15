@@ -69,4 +69,4 @@ To regenerate or retrain the `.joblib` model binaries under `models/` from proce
 ## Team
 - **Member 1:** `<Ch.Sri Mahalakshmi>`
 - **Member 2:** `<B.Teja Sri Durga>`
-- **Member 2:** `<V.Hasmitha>`
+- **Member 3:** `<V.Hasmitha>`
