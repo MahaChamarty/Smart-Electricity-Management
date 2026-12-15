@@ -137,7 +137,12 @@ def _render_overview_tab(snap: dict[str, Any]) -> None:
     test_days: pd.DataFrame = snap["test_days_summary"]
     acc_df: pd.DataFrame = snap["forecast_accuracy"]
 
-    # Live Outside Weather Panel (strictly separate from forecasting/detection model)
+    monthly_err: pd.DataFrame = snap.get("monthly_forecast_error", pd.DataFrame())
+    drift: dict[str, Any] = snap.get("drift_panel", {})
+
+    # Held-out badge + Data source line with original recording dates + Live Weather Card
+    badge = snap.get("held_out_badge", "Held-out test period (model never saw this data)")
+    st.success(f"**{badge}**")
     w_col1, w_col2 = st.columns([3, 1])
     with w_col1:
         st.caption(
@@ -223,6 +228,52 @@ def _render_overview_tab(snap: dict[str, Any]) -> None:
     with c_right:
         st.subheader("Forecast Accuracy by Load (Model vs Baseline)")
         st.dataframe(acc_df, width="stretch", hide_index=True)
+
+    # Monthly Forecast Error Across Held-Out Test Period
+    st.subheader("Forecast Error per Month (Held-Out Test Period)")
+    if not monthly_err.empty:
+        m_left, m_right = st.columns([1.2, 1.5])
+        with m_left:
+            m_fig = go.Figure()
+            m_fig.add_trace(
+                go.Bar(
+                    x=monthly_err["Month"],
+                    y=monthly_err["WAPE (%)"],
+                    name="Monthly WAPE (%)",
+                    marker_color="#0284c7",
+                )
+            )
+            m_fig.update_layout(
+                xaxis_title="Held-Out Test Month",
+                yaxis_title="Forecast WAPE (%)",
+                height=260,
+                margin=dict(l=40, r=20, t=20, b=35),
+            )
+            st.plotly_chart(m_fig, width="stretch")
+        with m_right:
+            st.dataframe(monthly_err, width="stretch", hide_index=True)
+    else:
+        st.info("Monthly forecast error breakdown requires held-out evaluation rows.")
+
+    # Model Drift Monitor Panel (Recent 7-Day Error vs Validation Baseline & Retraining Rule)
+    st.subheader("Model Drift Panel (Recent 7-Day Error vs Validation Baseline)")
+    if drift:
+        st.info(f"**Retraining Rule:** {drift.get('retraining_rule', '')}")
+        d1, d2, d3, d4 = st.columns(4)
+        d1.metric("Loads Monitored", f"{drift.get('n_loads_monitored', 0)}")
+        d2.metric(
+            "Median Validation Baseline WAPE",
+            f"{drift.get('median_val_wape_pct', 0.0):.2f}%",
+        )
+        d3.metric(
+            "Median Recent 7-Day WAPE",
+            f"{drift.get('median_recent_wape_pct', 0.0):.2f}%",
+            f"{drift.get('recent_vs_val_ratio', 1.0):.2f}x val",
+        )
+        d4.metric("Loads Triggering Retrain", f"{drift.get('n_flagged_retrain', 0)}")
+        drift_tbl = drift.get("table", pd.DataFrame())
+        if isinstance(drift_tbl, pd.DataFrame) and not drift_tbl.empty:
+            st.dataframe(drift_tbl, width="stretch", hide_index=True)
 
 
 def _render_zones_loads_tab(snap: dict[str, Any]) -> None:
@@ -545,16 +596,18 @@ def main() -> None:
 
         if mode_choice == "Dummy Data Prototype":
             ds: DummyScenarioSession = st.session_state["dummy_session"]
-            snap = build_dummy_snapshot(cfg, ds)
+            snap = build_dummy_snapshot(cfg, ds, split_path=ROOT_DIR / "config" / "split.json")
 
             chosen_day = st.selectbox(
-                "Scenario Day", snap["available_days"], index=len(snap["available_days"]) - 1
+                "Scenario Day (Held-Out Test Period Only)",
+                snap["available_days"],
+                index=len(snap["available_days"]) - 1,
             )
             if chosen_day != ds.day_str:
                 ds.day_str = chosen_day
                 ds.alert_decisions.clear()
                 ds.approved_loads.clear()
-                snap = build_dummy_snapshot(cfg, ds)
+                snap = build_dummy_snapshot(cfg, ds, split_path=ROOT_DIR / "config" / "split.json")
 
             b1, b2, b3 = st.columns(3)
             if b1.button("Jump"):
@@ -604,7 +657,9 @@ def main() -> None:
                 if st.session_state["live_day"] in avail
                 else 0
             )
-            chosen_day = st.selectbox("Scenario Day", avail, index=default_idx)
+            chosen_day = st.selectbox(
+                "Scenario Day (Held-Out Test Period Only)", avail, index=default_idx
+            )
             if chosen_day != st.session_state["live_day"]:
                 st.session_state["live_day"] = chosen_day
                 st.session_state["live_cursor_bin"] = 96

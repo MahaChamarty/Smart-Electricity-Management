@@ -1,0 +1,5 @@
+load_id,load_class,chosen_model,beats_baseline_on_val,val_wape_lgbm,val_wape_best_baseline,test_wape_chosen,test_smape_chosen,test_bias_chosen,test_wape_lgbm,test_wape_seasonal_4w,test_wape_temp_ols,test_mean_actual_w
+BOPTEST_bestest_air__Zone1__fcu_cool,ac_inverter,lgbm,True,0.032,0.2984,0.0314,0.5114,-0.015,0.0314,0.2097,0.6492,278.71
+BOPTEST_bestest_air__Zone1__fcu_fan,ac_inverter,lgbm,True,0.0497,0.396,0.0321,0.5159,-0.0008,0.0321,0.2621,0.6339,12.19
+BOPTEST_bestest_air__Zone1__lighting,lighting,seasonal_4w,False,0.003,0.0,0.0,0.0,0.0,0.003,0.0,0.6129,269.04
+BOPTEST_bestest_air__Zone1__plug,plug,seasonal_4w,False,0.003,0.0,0.0,0.0,0.0,0.003,0.0,0.6129,123.12

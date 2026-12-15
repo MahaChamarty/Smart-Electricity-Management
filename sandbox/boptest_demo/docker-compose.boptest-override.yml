@@ -1,0 +1,12 @@
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:8000:80"
+  minio:
+    build:
+      context: ../../minio_build
+      dockerfile: Dockerfile.minio
+  mc:
+    build:
+      context: ../../minio_build
+      dockerfile: Dockerfile.mc

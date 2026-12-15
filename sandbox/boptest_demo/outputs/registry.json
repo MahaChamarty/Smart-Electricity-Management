@@ -1,0 +1,42 @@
+[
+  {
+    "load_id": "BOPTEST_bestest_air__Zone1__fcu_cool",
+    "building": "BOPTEST_bestest_air",
+    "floor": "Floor1",
+    "zone": "Zone1",
+    "load": "fcu_cool",
+    "class": "ac_inverter",
+    "rated_power_w": 1050.93,
+    "auto_control_allowed": true
+  },
+  {
+    "load_id": "BOPTEST_bestest_air__Zone1__fcu_fan",
+    "building": "BOPTEST_bestest_air",
+    "floor": "Floor1",
+    "zone": "Zone1",
+    "load": "fcu_fan",
+    "class": "ac_inverter",
+    "rated_power_w": 56.36,
+    "auto_control_allowed": true
+  },
+  {
+    "load_id": "BOPTEST_bestest_air__Zone1__lighting",
+    "building": "BOPTEST_bestest_air",
+    "floor": "Floor1",
+    "zone": "Zone1",
+    "load": "lighting",
+    "class": "lighting",
+    "rated_power_w": 566.4,
+    "auto_control_allowed": false
+  },
+  {
+    "load_id": "BOPTEST_bestest_air__Zone1__plug",
+    "building": "BOPTEST_bestest_air",
+    "floor": "Floor1",
+    "zone": "Zone1",
+    "load": "plug",
+    "class": "plug",
+    "rated_power_w": 259.2,
+    "auto_control_allowed": false
+  }
+]

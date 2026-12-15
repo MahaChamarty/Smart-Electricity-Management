@@ -4,11 +4,17 @@ from __future__ import annotations
 
 import time
 import uuid
+from pathlib import Path
 from typing import Any
 
 import paho.mqtt.client as mqtt
 import pandas as pd
 
+from emgmt.data.splits import (
+    get_split_bounds,
+    validate_day_in_test_period,
+    validate_replay_in_test_period,
+)
 from emgmt.stream.protocol import (
     DEFAULT_TOPIC_PREFIX,
     make_envelope,
@@ -94,6 +100,7 @@ class ScenarioReplayer:
         mode: str = "scenario",
         bin_interval_sec: float = 1.0,
         emit_reset: bool = True,
+        split_path: str | Path | None = Path("config/split.json"),
     ) -> dict[str, Any]:
         """Replay a chronologically sorted slice of real recorded bins over MQTT.
 
@@ -103,6 +110,9 @@ class ScenarioReplayer:
         """
         if replay_df.empty:
             raise ValueError("replay_df is empty")
+
+        if split_path is not None and Path(split_path).exists():
+            validate_replay_in_test_period(replay_df, split_path=split_path, time_col="bin_end")
 
         ordered = replay_df.sort_values(["bin_end", "load_id"]).copy()
         ordered["load_id"] = ordered["load_id"].astype(str)
@@ -174,13 +184,22 @@ def slice_scenario_and_preload(
     test_eval_df: pd.DataFrame,
     day_str: str,
     preload_days: int = 7,
+    split_path: str | Path | None = Path("config/split.json"),
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Extract preload window (`[day - preload_days, day)`) and target day slice."""
+    """Extract preload window (`[day - preload_days, day)`) and held-out test day slice."""
     df = test_eval_df.copy()
+    if split_path is not None and Path(split_path).exists():
+        validate_day_in_test_period(day_str, split_path=split_path)
+        bounds = get_split_bounds(split_path)
+        df = df[(df["bin_end"] > bounds["val_end"]) & (df["bin_end"] <= bounds["test_end"])].copy()
+
     dates = df["bin_end"].dt.date.astype(str)
     day_df = df[dates == day_str].sort_values(["bin_end", "load_id"])
     if day_df.empty:
-        raise ValueError(f"No rows found in test data for day={day_str}")
+        raise ValueError(f"No rows found in held-out test data for day={day_str}")
+
+    if split_path is not None and Path(split_path).exists():
+        validate_replay_in_test_period(day_df, split_path=split_path, time_col="bin_end")
 
     day_start = day_df["bin_end"].min()
     preload_start = day_start - pd.Timedelta(days=preload_days)

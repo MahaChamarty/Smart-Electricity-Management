@@ -1,0 +1,12 @@
+# No extra Python packages required beyond the root .venv.
+# Sandbox runtime dependencies (versions resolved from root environment):
+# requests
+# pandas
+# numpy
+# pyarrow
+# joblib
+# scikit-learn
+# lightgbm
+# matplotlib
+# plotly
+# streamlit

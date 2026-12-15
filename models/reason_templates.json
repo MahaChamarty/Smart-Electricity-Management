@@ -1,0 +1,11 @@
+{
+  "ac_and_lighting_unscheduled": "{load_id} ({zone}) is drawing {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) at {time_str} ({schedule_ctx}); AC and lighting are running together with no scheduled use [{occ_ctx}].",
+  "stuck_on_load": "{load_id} ({zone}) appears stuck on at {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) extending into {time_str} ({schedule_ctx}) [{occ_ctx}].",
+  "overnight_standby": "{load_id} ({zone}) shows elevated overnight standby draw of {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) at {time_str} ({schedule_ctx}) [{occ_ctx}].",
+  "weekend_load": "{load_id} ({zone}) is running at {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) during {time_str} ({schedule_ctx}) [{occ_ctx}].",
+  "after_hours_load": "{load_id} ({zone}) is drawing {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) at {time_str} ({schedule_ctx}) [{occ_ctx}].",
+  "occupancy_unoccupied_load": "{load_id} ({zone}) is drawing {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) at {time_str} while unoccupied [{occ_ctx}].",
+  "creeping_draw": "{load_id} ({zone}) shows a creeping draw (possible maintenance issue): {actual_kw:.2f} kW vs expected {expected_kw:.2f} kW ({pct_str}) at {time_str} ({schedule_ctx}) [{occ_ctx}].",
+  "iforest_anomaly": "{load_id} ({zone}) shows an unusual consumption pattern of {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) at {time_str} ({schedule_ctx}) [{occ_ctx}].",
+  "threshold_exceeded": "{load_id} ({zone}) exceeded its expected profile at {actual_kw:.2f} kW ({pct_str} above expected {expected_kw:.2f} kW) at {time_str} ({schedule_ctx}) [{occ_ctx}]."
+}

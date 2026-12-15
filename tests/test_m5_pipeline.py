@@ -311,3 +311,61 @@ def test_end_to_end_mqtt_broker_scenario_day_and_reset(tmp_path: Path) -> None:
         replayer.disconnect()
         service.stop_mqtt()
         store.close()
+
+
+def test_replay_rejects_training_and_validation_timestamps() -> None:
+    """Fail loudly if any replayed timestamp falls inside training or validation periods."""
+    from emgmt.data.splits import get_split_bounds, validate_replay_in_test_period
+
+    split_path = Path("config/split.json")
+    bounds = get_split_bounds(split_path, dataset="cu_bems")
+
+    def _make_df(ts_list: list[pd.Timestamp]) -> pd.DataFrame:
+        return pd.DataFrame(
+            {
+                "bin_end": ts_list,
+                "load_id": ["Floor6_z1_AC1"] * len(ts_list),
+                "building": ["Chamchuri_5"] * len(ts_list),
+                "floor": ["Floor6"] * len(ts_list),
+                "zone": ["Floor6_z1"] * len(ts_list),
+                "load_class": ["ac_cyclic"] * len(ts_list),
+                "mean_power_w": [5000.0] * len(ts_list),
+                "expected_w": [5000.0] * len(ts_list),
+                "quality_flag": ["ok"] * len(ts_list),
+                "is_outage": [False] * len(ts_list),
+            }
+        )
+
+    # Training timestamp -> must raise ValueError
+    train_df = _make_df([bounds["train_start"] + pd.Timedelta(days=10)])
+    with pytest.raises(ValueError, match="training and validation"):
+        validate_replay_in_test_period(train_df, split_path=split_path)
+
+    # Validation timestamp (and exact val_end boundary) -> must raise ValueError
+    val_df = _make_df([bounds["val_start"] + pd.Timedelta(days=15)])
+    with pytest.raises(ValueError, match="training and validation"):
+        validate_replay_in_test_period(val_df, split_path=split_path)
+    boundary_val_df = _make_df([bounds["val_end"]])
+    with pytest.raises(ValueError, match="training and validation"):
+        validate_replay_in_test_period(boundary_val_df, split_path=split_path)
+
+    # ScenarioReplayer.replay_dataframe itself must block mixed test + validation replay
+    mixed_df = _make_df(
+        [
+            bounds["val_end"] - pd.Timedelta(hours=1),
+            pd.Timestamp("2019-09-20T18:15:00+07:00"),
+        ]
+    )
+    replayer = ScenarioReplayer()
+    with pytest.raises(ValueError, match="training and validation"):
+        replayer.replay_dataframe(mixed_df, scenario_id="BAD_SCEN", split_path=split_path)
+
+    # slice_scenario_and_preload must reject training/validation day strings
+    with pytest.raises(ValueError, match="held-out test dates"):
+        slice_scenario_and_preload(train_df, day_str="2019-01-15", split_path=split_path)
+    with pytest.raises(ValueError, match="held-out test dates"):
+        slice_scenario_and_preload(val_df, day_str="2019-07-01", split_path=split_path)
+
+    # Valid held-out test timestamps pass cleanly
+    valid_df = _make_df([pd.Timestamp("2019-09-20T18:15:00+07:00")])
+    validate_replay_in_test_period(valid_df, split_path=split_path)

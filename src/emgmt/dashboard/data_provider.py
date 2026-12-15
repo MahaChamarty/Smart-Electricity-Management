@@ -13,15 +13,31 @@ import numpy as np
 import pandas as pd
 
 from emgmt.config import AppConfig
+from emgmt.data.quality import FLAG_OK
+from emgmt.data.splits import (
+    filter_held_out_test_days,
+    get_split_bounds,
+    validate_day_in_test_period,
+    validate_replay_in_test_period,
+)
 from emgmt.detect.pipeline import DetectorBundle
 from emgmt.io.live_weather import fetch_live_outside_temperature
+from emgmt.models.metrics import relative_bias, smape, wape
 from emgmt.occupancy.resolver import OccupancyResolver
 from emgmt.savings.budget import compute_training_baseline, evaluate_test_budget_and_peak
 from emgmt.savings.calculator import compute_savings_report
 from emgmt.savings.report import build_weekly_waste_report_data
 from emgmt.stream.protocol import DEFAULT_TOPIC_PREFIX, make_envelope, publish_json, topic_control
 from emgmt.stream.storage import EventStore
-from emgmt.units import power_w_to_energy_wh, wh_to_kwh
+from emgmt.units import power_w_to_energy_wh, w_to_kw, wh_to_kwh
+
+HELD_OUT_BADGE = "Held-out test period (model never saw this data)"
+RETRAINING_RULE_TEXT = (
+    "Retrain when (1) rolling 7-day WAPE stays above 1.5x its validation baseline "
+    "for 7 consecutive days, (2) alert rate reaches >= 2.0x baseline, or (3) the same "
+    "alert pattern is marked 'this was expected' >= 3 times; promote the new model only "
+    "if it beats the active model on the latest held-out week."
+)
 
 
 @dataclass
@@ -44,8 +60,28 @@ class DummyScenarioSession:
 def build_dummy_snapshot(
     cfg: AppConfig,
     session: DummyScenarioSession,
+    split_path: str | Path | None = Path("config/split.json"),
 ) -> dict[str, Any]:
-    """Generate consistent dummy facility manager data before connecting live streams."""
+    """Generate consistent dummy facility manager data strictly within held-out test dates."""
+    if split_path is not None and Path(split_path).exists():
+        validate_day_in_test_period(session.day_str, split_path=split_path)
+        bounds = get_split_bounds(split_path)
+        orig_rec = (
+            f"{bounds['train_start'].date().isoformat()} to "
+            f"{(bounds['test_end'] - pd.Timedelta(seconds=1)).date().isoformat()}"
+        )
+        test_win = (
+            f"{bounds['test_start'].date().isoformat()} to "
+            f"{(bounds['test_end'] - pd.Timedelta(seconds=1)).date().isoformat()}"
+        )
+        avail_days = filter_held_out_test_days(
+            ["2019-09-18", "2019-09-19", "2019-09-20"], split_path=split_path
+        )
+    else:
+        orig_rec = "2018-07-01 to 2019-12-31"
+        test_win = "2019-09-15 to 2019-12-31"
+        avail_days = ["2019-09-18", "2019-09-19", "2019-09-20"]
+
     rng = np.random.default_rng(cfg.settings.random_seed)
     idx = pd.date_range(
         f"{session.day_str} 00:00:00+07:00",
@@ -334,9 +370,53 @@ def build_dummy_snapshot(
         window_label=f"Dummy Prototype Day ({session.day_str})",
     )
 
+    monthly_err_df = pd.DataFrame(
+        [
+            {
+                "Month": "2019-09",
+                "Completed Bins": 1528,
+                "Actual Mean (kW)": 221.4,
+                "Expected Mean (kW)": 220.6,
+                "WAPE (%)": 4.09,
+                "sMAPE (%)": 4.92,
+                "Bias (%)": -0.36,
+            }
+        ]
+    )
+    drift_tbl = pd.DataFrame(
+        [
+            {
+                "Load": "Floor6_z1_AC1",
+                "Val Baseline WAPE (%)": 14.2,
+                "Recent 7-Day WAPE (%)": 15.8,
+                "Error Ratio (Recent/Val)": 1.11,
+                "High-Error Days": 0,
+                "Max Feature PSI": 0.42,
+                "Retrain Needed": False,
+                "Triggers": "ok",
+            },
+            {
+                "Load": "Floor1_z1_Plug",
+                "Val Baseline WAPE (%)": 21.1,
+                "Recent 7-Day WAPE (%)": 38.4,
+                "Error Ratio (Recent/Val)": 1.82,
+                "High-Error Days": 8,
+                "Max Feature PSI": 1.45,
+                "Retrain Needed": True,
+                "Triggers": "rolling_7d_wape>1.5x_val_for_8_days",
+            },
+        ]
+    )
+
     return {
-        "mode_label": "DUMMY DATA PROTOTYPE (UI layout verification)",
-        "available_days": ["2019-09-18", "2019-09-19", "2019-09-20"],
+        "mode_label": (
+            f"DUMMY DATA PROTOTYPE (UI layout verification; original recording {orig_rec}, "
+            f"held-out test window {test_win})"
+        ),
+        "held_out_badge": HELD_OUT_BADGE,
+        "original_recording_dates": orig_rec,
+        "test_window_dates": test_win,
+        "available_days": avail_days,
         "telemetry": tel_df,
         "alerts": alerts_df,
         "residual": residual_df,
@@ -346,6 +426,16 @@ def build_dummy_snapshot(
         "train_baseline": train_base,
         "occupancy": occ_states,
         "forecast_accuracy": forecast_acc,
+        "monthly_forecast_error": monthly_err_df,
+        "drift_panel": {
+            "retraining_rule": RETRAINING_RULE_TEXT,
+            "n_loads_monitored": 4,
+            "n_flagged_retrain": 1,
+            "median_val_wape_pct": 17.7,
+            "median_recent_wape_pct": 27.1,
+            "recent_vs_val_ratio": 1.53,
+            "table": drift_tbl,
+        },
         "test_days_summary": test_days_summary,
         "report_data": report_data,
         "weather": {
@@ -376,16 +466,32 @@ def _try_publish_mqtt(cfg: AppConfig, topic: str, payload: dict[str, Any]) -> No
 
 
 def load_static_reference_tables(root_dir: Path, cfg: AppConfig) -> dict[str, Any]:
-    """Load training baseline, 109-day test budget, forecast accuracy, and I-BLEND residual."""
+    """Load training baseline, held-out test budget, monthly errors, drift & residual."""
     proc = root_dir / cfg.settings.storage.processed_dir
     reports = root_dir / "reports"
+    split_path = root_dir / "config" / "split.json"
 
     agg_path = proc / "cubems_15min_aggregates.parquet"
     eval_path = proc / "cubems_test_eval_cache.parquet"
     res_path = proc / "iblend_15min_residual.parquet"
     iblend_bldg_path = proc / "iblend_15min_buildings.parquet"
     fcast_path = reports / "forecast_metrics.csv"
+    drift_path = reports / "drift_test_summary.csv"
     nat_path = reports / "natural_alerts_test.csv"
+
+    bounds = get_split_bounds(split_path) if split_path.exists() else None
+    if bounds is not None:
+        orig_rec = (
+            f"{bounds['train_start'].date().isoformat()} to "
+            f"{(bounds['test_end'] - pd.Timedelta(seconds=1)).date().isoformat()}"
+        )
+        test_win = (
+            f"{bounds['test_start'].date().isoformat()} to "
+            f"{(bounds['test_end'] - pd.Timedelta(seconds=1)).date().isoformat()}"
+        )
+    else:
+        orig_rec = "2018-07-01 to 2019-12-31"
+        test_win = "2019-09-15 to 2019-12-31"
 
     train_base: dict[str, Any] = {
         "source_period": "unavailable",
@@ -403,6 +509,8 @@ def load_static_reference_tables(root_dir: Path, cfg: AppConfig) -> dict[str, An
         agg_df = pd.read_parquet(agg_path)
         tr = agg_df[agg_df["split"].astype(str) == "train"].copy()
         te = agg_df[agg_df["split"].astype(str) == "test"].copy()
+        if bounds is not None:
+            te = te[(te["bin_end"] > bounds["val_end"]) & (te["bin_end"] <= bounds["test_end"])]
         train_base = compute_training_baseline(tr, cfg.tariff, bin_minutes=cfg.settings.bin_minutes)
         all_test_budget = evaluate_test_budget_and_peak(
             te, train_base, cfg.tariff, bin_minutes=cfg.settings.bin_minutes
@@ -447,9 +555,108 @@ def load_static_reference_tables(root_dir: Path, cfg: AppConfig) -> dict[str, An
             )
 
     available_days: list[str] = [cfg.settings.stream.hero_demo_day]
+    monthly_forecast_error = pd.DataFrame()
     if eval_path.exists():
-        day_col = pd.read_parquet(eval_path, columns=["bin_end"])
-        available_days = sorted(day_col["bin_end"].dt.date.astype(str).unique().tolist())
+        eval_cols = pd.read_parquet(
+            eval_path, columns=["bin_end", "mean_power_w", "expected_w", "quality_flag"]
+        )
+        if bounds is not None:
+            eval_cols = eval_cols[
+                (eval_cols["bin_end"] > bounds["val_end"])
+                & (eval_cols["bin_end"] <= bounds["test_end"])
+            ].copy()
+        raw_days = sorted(eval_cols["bin_end"].dt.date.astype(str).unique().tolist())
+        available_days = (
+            filter_held_out_test_days(raw_days, split_path=split_path)
+            if split_path.exists()
+            else raw_days
+        )
+
+        # Monthly forecast error across held-out test period ('ok' bins only)
+        ok_bins = eval_cols[eval_cols["quality_flag"].astype(str) == FLAG_OK].copy()
+        if not ok_bins.empty:
+            ok_bins["month"] = (ok_bins["bin_end"] - pd.Timedelta(seconds=1)).dt.strftime("%Y-%m")
+            bldg_m = ok_bins.groupby(["month", "bin_end"], as_index=False)[
+                ["mean_power_w", "expected_w"]
+            ].sum()
+            m_rows: list[dict[str, Any]] = []
+            for m_key, grp in bldg_m.groupby("month", sort=True):
+                act = grp["mean_power_w"].to_numpy(dtype="float64")
+                exp = grp["expected_w"].to_numpy(dtype="float64")
+                m_rows.append(
+                    {
+                        "Month": str(m_key),
+                        "Completed Bins": int(len(grp)),
+                        "Actual Mean (kW)": round(float(w_to_kw(act).mean()), 1),
+                        "Expected Mean (kW)": round(float(w_to_kw(exp).mean()), 1),
+                        "WAPE (%)": round(wape(act, exp) * 100.0, 2),
+                        "sMAPE (%)": round(smape(act, exp) * 100.0, 2),
+                        "Bias (%)": round(relative_bias(act, exp) * 100.0, 2),
+                    }
+                )
+            monthly_forecast_error = pd.DataFrame(m_rows)
+
+    drift_panel: dict[str, Any] = {
+        "retraining_rule": RETRAINING_RULE_TEXT,
+        "n_loads_monitored": 0,
+        "n_flagged_retrain": 0,
+        "median_val_wape_pct": 0.0,
+        "median_recent_wape_pct": 0.0,
+        "recent_vs_val_ratio": 1.0,
+        "table": pd.DataFrame(),
+    }
+    if drift_path.exists():
+        ddf = pd.read_csv(drift_path)
+        if not ddf.empty:
+            val_w = pd.to_numeric(ddf["val_wape"], errors="coerce")
+            rec_w = pd.to_numeric(ddf["latest_7d_wape"], errors="coerce")
+            ratio = np.where(val_w > 1e-4, rec_w / val_w, np.where(rec_w > 1e-4, np.inf, 1.0))
+            ddf["val_wape_pct"] = (val_w * 100.0).round(2)
+            ddf["recent_7d_wape_pct"] = (rec_w * 100.0).round(2)
+            ddf["error_ratio"] = pd.Series(ratio).round(2)
+            ddf["max_psi"] = pd.to_numeric(ddf["max_psi"], errors="coerce").round(2)
+            ddf["triggers"] = ddf["triggers"].fillna("").replace("", "ok")
+            med_val = float(val_w.median())
+            med_rec = float(rec_w.median())
+            drift_tbl = (
+                ddf[
+                    [
+                        "load_id",
+                        "val_wape_pct",
+                        "recent_7d_wape_pct",
+                        "error_ratio",
+                        "sustained_high_error_days",
+                        "max_psi",
+                        "needs_retrain",
+                        "triggers",
+                    ]
+                ]
+                .sort_values(
+                    ["needs_retrain", "sustained_high_error_days", "error_ratio"],
+                    ascending=[False, False, False],
+                )
+                .rename(
+                    columns={
+                        "load_id": "Load",
+                        "val_wape_pct": "Val Baseline WAPE (%)",
+                        "recent_7d_wape_pct": "Recent 7-Day WAPE (%)",
+                        "error_ratio": "Error Ratio (Recent/Val)",
+                        "sustained_high_error_days": "High-Error Days",
+                        "max_psi": "Max Feature PSI",
+                        "needs_retrain": "Retrain Needed",
+                        "triggers": "Triggers",
+                    }
+                )
+            )
+            drift_panel = {
+                "retraining_rule": RETRAINING_RULE_TEXT,
+                "n_loads_monitored": int(len(ddf)),
+                "n_flagged_retrain": int(ddf["needs_retrain"].astype(bool).sum()),
+                "median_val_wape_pct": round(med_val * 100.0, 2),
+                "median_recent_wape_pct": round(med_rec * 100.0, 2),
+                "recent_vs_val_ratio": round(med_rec / max(med_val, 1e-6), 2),
+                "table": drift_tbl,
+            }
 
     fcast_df = pd.DataFrame()
     if fcast_path.exists():
@@ -492,6 +699,10 @@ def load_static_reference_tables(root_dir: Path, cfg: AppConfig) -> dict[str, An
         "test_days_summary": test_days_summary,
         "available_days": available_days,
         "forecast_accuracy": fcast_df,
+        "monthly_forecast_error": monthly_forecast_error,
+        "drift_panel": drift_panel,
+        "original_recording_dates": orig_rec,
+        "test_window_dates": test_win,
         "residual": res_df,
         "iblend_occ_sample": iblend_occ_sample,
     }
@@ -520,6 +731,9 @@ def load_live_snapshot(
     force_offline_weather: bool = False,
 ) -> dict[str, Any]:
     """Load real recorded + simulated 'with action' snapshot from SQLite/Parquet + weather."""
+    split_path = root_dir / "config" / "split.json"
+    if split_path.exists():
+        validate_day_in_test_period(chosen_day, split_path=split_path)
     db_path = root_dir / cfg.settings.storage.sqlite_path
     store = EventStore(db_path)
     try:
@@ -605,8 +819,10 @@ def load_live_snapshot(
                         )
                         tel_df.loc[mask, "simulated_with_action_w"] = 0.0
 
-        # Slice to cursor_bin unique timestamps for replay scrubber
+        # Slice to cursor_bin unique timestamps and enforce held-out test window
         if not tel_df.empty:
+            if split_path.exists():
+                validate_replay_in_test_period(tel_df, split_path=split_path, time_col="bin_end")
             uniq_ts = sorted(tel_df["bin_end"].unique())
             keep_ts = set(uniq_ts[: max(1, min(cursor_bin, len(uniq_ts)))])
             tel_df = tel_df[tel_df["bin_end"].isin(keep_ts)].sort_values(["bin_end", "load_id"])
@@ -734,10 +950,18 @@ def load_live_snapshot(
             force_offline=force_offline_weather,
         )
 
-        # Single-day budget summary vs overall 109-day test budget
+        orig_rec = ref_tables.get("original_recording_dates", "2018-07-01 to 2019-12-31")
+        test_win = ref_tables.get("test_window_dates", "2019-09-15 to 2019-12-31")
+        # Single-day budget summary vs overall held-out test budget
         all_budget = ref_tables["all_test_budget"]
         return {
-            "mode_label": f"REAL DATA STREAM (scenario={scen_id})",
+            "mode_label": (
+                f"REAL RECORDED CU-BEMS DATA (scenario={scen_id}; original recording {orig_rec}; "
+                f"replaying held-out test period {test_win})"
+            ),
+            "held_out_badge": HELD_OUT_BADGE,
+            "original_recording_dates": orig_rec,
+            "test_window_dates": test_win,
             "scenario_id": str(scen_id),
             "available_days": ref_tables["available_days"],
             "telemetry": tel_df,
@@ -749,6 +973,8 @@ def load_live_snapshot(
             "train_baseline": ref_tables["train_baseline"],
             "occupancy": occ_states,
             "forecast_accuracy": ref_tables["forecast_accuracy"],
+            "monthly_forecast_error": ref_tables.get("monthly_forecast_error", pd.DataFrame()),
+            "drift_panel": ref_tables.get("drift_panel", {}),
             "test_days_summary": ref_tables["test_days_summary"],
             "report_data": report_data,
             "weather": weather,

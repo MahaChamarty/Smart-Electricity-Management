@@ -1,27 +1,38 @@
-# Data and intermediate artifacts
-/data/
-*.parquet
+# Data and intermediate artifacts (keep data/README.md and folder structure)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/**/*.parquet
+reports/*.parquet
 *.db
 *.sqlite
 *.sqlite3
 
 # Virtual environments and Python cache
+.venv/
 /.venv/
+venv/
 /venv/
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 .pytest_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 
-# Secrets and environment variables
+# Secrets, logs, and environment variables
 .env
+*.env
 .env.*
+logs/
+*.log
 
-# Trained models and large binaries
-/models/
+# Model binaries (keep small config JSONs and <25 MB .joblib files)
 *.pkl
-*.joblib
 *.bst
 *.lgb
 *.xgb
@@ -29,6 +40,44 @@ __pycache__/
 *.pt
 *.pth
 
+# BOPTEST sandbox generated/vendored directories
+sandbox/boptest_demo/logs/
+sandbox/boptest_demo/minio_build/
+sandbox/boptest_demo/vendor/
+
 # OS / IDE artifacts
 .DS_Store
 Thumbs.db
+
+# Files over 50 MB (explicit paths from Step 1 audit)
+data/raw/i_blend/energy_dataset.zip
+data/raw/i_blend/energy_dataset/energy_dataset/all_buildings_power.csv
+data/processed/bdg2_hourly_electricity.parquet
+data/raw/bdg2/electricity_cleaned.csv
+data/raw/bdg2/electricity.csv
+data/raw/i_blend/energy_dataset/energy_dataset/acad_build_mains.csv
+data/raw/i_blend/energy_dataset/energy_dataset/girls_hostel_ups.csv
+data/raw/i_blend/energy_dataset/energy_dataset/mess_build_mains.csv
+data/raw/i_blend/energy_dataset/energy_dataset/facilities_build_mains.csv
+data/processed/cubems_15min_features.parquet
+data/raw/i_blend/energy_dataset/energy_dataset/transformer_2.csv
+data/raw/i_blend/energy_dataset/energy_dataset/transformer_3.csv
+data/raw/i_blend/energy_dataset/energy_dataset/boys_hostel_ups.csv
+data/raw/i_blend/energy_dataset/energy_dataset/library_build_mains.csv
+data/raw/cu_bems/2019Floor2.csv
+data/raw/i_blend/energy_dataset/energy_dataset/girls_hostel_mains.csv
+data/raw/i_blend/energy_dataset/energy_dataset/boys_hostel_mains.csv
+data/raw/i_blend/energy_dataset/energy_dataset/all_transformer_power.csv
+data/raw/i_blend/energy_dataset/energy_dataset/data_present_status_buildings.csv
+data/raw/cu_bems/2019Floor7.csv
+data/raw/cu_bems/2019Floor3.csv
+data/raw/cu_bems/2019Floor4.csv
+data/raw/i_blend/energy_dataset/energy_dataset/lecture_build_mains.csv
+data/raw/cu_bems/2019Floor5.csv
+data/processed/iblend_15min_buildings.parquet
+data/raw/i_blend/energy_dataset/energy_dataset/transformer_1.csv
+sandbox/boptest_demo/vendor/project1-boptest/testcases/multizone_residential_hydronic/models/wrapped.fmu
+sandbox/boptest_demo/vendor/project1-boptest/testing/references/data/testcase3/tc3_data_loaded.csv
+data/raw/cu_bems/2019Floor6.csv
+data/raw/lead1/extracted/lead1.0-small.csv
+data/raw/i_blend/energy_dataset/energy_dataset/data_present_status_transformers.csv

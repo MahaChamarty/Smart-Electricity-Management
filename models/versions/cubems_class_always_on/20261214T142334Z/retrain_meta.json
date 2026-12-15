@@ -1,0 +1,9 @@
+{
+  "load_class": "always_on",
+  "version_tag": "20261214T142334Z",
+  "lookback_weeks": 24,
+  "holdout_rows": 2898,
+  "current_holdout_wape": 0.11132,
+  "candidate_holdout_wape": 0.09642,
+  "promoted": true
+}

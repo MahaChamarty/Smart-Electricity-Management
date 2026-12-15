@@ -1,6 +1,6 @@
 # Dataset Inspection & Go/No-Go Report (`docs/data_note.md`)
 
-Generated from quantitative inspection of the raw datasets (`reports/data_inspection_summary.json`).
+Generated from quantitative inspection of the raw datasets (`reports/data_inspection_summary.json`). To re-download raw datasets on a fresh clone, run `python scripts/download_data.py`; full source URLs, CU-BEMS research archive licence, and citations (`10.1038/s41597-020-00582-3`) are documented in [data/README.md](../data/README.md).
 
 ---
 

@@ -10,9 +10,12 @@ import pytest
 
 from emgmt.config import OccupancyConfig, load_app_config
 from emgmt.dashboard.data_provider import (
+    HELD_OUT_BADGE,
     DummyScenarioSession,
     build_dummy_snapshot,
+    load_static_reference_tables,
 )
+from emgmt.data.splits import get_split_bounds
 from emgmt.io.live_weather import fetch_live_outside_temperature
 from emgmt.occupancy.camera_counter import CameraZoneCounter, generate_synthetic_silhouette_frame
 from emgmt.occupancy.resolver import OccupancyResolver, is_sensitive_zone
@@ -187,3 +190,59 @@ def test_live_weather_offline_cache_fallback() -> None:
     assert "CACHED" in w["status_badge"]
     assert w["temperature_c"] is not None
     assert w["separate_from_model"] is True
+
+
+def test_dashboard_held_out_test_only_monthly_error_and_drift_panel() -> None:
+    cfg = load_app_config(Path("config"))
+    split_path = Path("config/split.json")
+    bounds = get_split_bounds(split_path, dataset="cu_bems")
+    min_test_day = bounds["test_start"].date()
+    max_test_day_excl = bounds["test_end"].date()
+
+    # Demo mode must reject training and validation dates
+    with pytest.raises(ValueError, match="held-out test dates"):
+        build_dummy_snapshot(cfg, DummyScenarioSession(day_str="2019-01-15"), split_path=split_path)
+    with pytest.raises(ValueError, match="held-out test dates"):
+        build_dummy_snapshot(cfg, DummyScenarioSession(day_str="2019-07-10"), split_path=split_path)
+
+    snap = build_dummy_snapshot(
+        cfg, DummyScenarioSession(day_str="2019-09-20"), split_path=split_path
+    )
+    assert snap["held_out_badge"] == HELD_OUT_BADGE
+    assert "2018-07-01" in snap["original_recording_dates"]
+    assert not snap["monthly_forecast_error"].empty
+    assert "retraining_rule" in snap["drift_panel"]
+    assert not snap["drift_panel"]["table"].empty
+    for day_str in snap["available_days"]:
+        d = pd.Timestamp(day_str).date()
+        assert min_test_day <= d < max_test_day_excl
+
+    # Live reference tables must also expose only held-out test dates + real monthly error & drift
+    ref = load_static_reference_tables(Path("."), cfg)
+    for day_str in ref["available_days"]:
+        d = pd.Timestamp(day_str).date()
+        assert min_test_day <= d < max_test_day_excl
+    if Path("data/processed/cubems_test_eval_cache.parquet").exists():
+        assert not ref["monthly_forecast_error"].empty
+        assert set(ref["monthly_forecast_error"]["Month"]).issubset(
+            {"2019-09", "2019-10", "2019-11", "2019-12"}
+        )
+    if Path("reports/drift_test_summary.csv").exists():
+        assert ref["drift_panel"]["n_loads_monitored"] > 0
+        assert not ref["drift_panel"]["table"].empty
+
+    # Verify Streamlit dashboard renders badge, recording dates, monthly panel & drift panel cleanly
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(Path("dashboard/app.py").resolve(), default_timeout=25)
+    at.run()
+    assert len(at.exception) == 0
+    success_text = " ".join(s.value for s in at.success)
+    caption_text = " ".join(c.value for c in at.caption)
+    subheader_text = " ".join(sh.value for sh in at.subheader)
+    info_text = " ".join(i.value for i in at.info)
+    assert HELD_OUT_BADGE in success_text
+    assert "2018-07-01" in caption_text
+    assert "Forecast Error per Month (Held-Out Test Period)" in subheader_text
+    assert "Model Drift Panel" in subheader_text
+    assert "Retraining Rule:" in info_text

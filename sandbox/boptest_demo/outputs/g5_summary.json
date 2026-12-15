@@ -1,0 +1,102 @@
+{
+  "gate": "G5",
+  "status": "PASS",
+  "label": "Simulated building (BOPTEST), not real data; fault is injected, synthetic",
+  "approval_policy": "scripted approval (auto_after_hours on allow-listed HVAC)",
+  "fault_window": {
+    "start": "2024-07-15T20:15:00",
+    "end": "2024-07-16T06:00:00",
+    "n_bins": 40,
+    "injected_input": "con_oveTSetCoo_activate=1, con_oveTSetCoo_u=293.15 K (20.0 C) during unoccupied hours"
+  },
+  "repeatability": {
+    "run_a1_vs_a2_passed": true,
+    "max_power_diff_w": 0.0,
+    "max_temp_diff_c": 0.0,
+    "kpi_ener_tot_diff": 0.0
+  },
+  "detection_and_action": {
+    "detection_delay_bins": 2,
+    "detection_delay_minutes": 30,
+    "first_alert_bin": "2024-07-15T20:30:00",
+    "n_alerts": 1,
+    "n_actions": 1,
+    "alerts": [
+      {
+        "bin_end": "2024-07-15T20:30:00",
+        "load_id": "BOPTEST_bestest_air__Zone1__fcu_cool",
+        "actual_w": 514.6,
+        "expected_w": 248.17,
+        "rule_fired": "threshold_exceeded",
+        "alert_type": "residual_spike",
+        "waste_label": "waste",
+        "reason": "BOPTEST_bestest_air__Zone1__fcu_cool (Zone1) exceeded its expected profile at 0.51 kW (+107% above expected 0.25 kW) at Mon 20:30 (after-hours / unscheduled) [recorded occupancy=0].",
+        "tag": "injected, synthetic"
+      }
+    ],
+    "actions": [
+      {
+        "bin_end": "2024-07-15T20:30:00",
+        "command_id": "CMD_000001_32bf03",
+        "load_id": "BOPTEST_bestest_air__Zone1__fcu_cool",
+        "target_state": "off",
+        "approval_label": "scripted approval",
+        "approval_mode": "auto_after_hours",
+        "applied_boptest_input": {
+          "con_oveTSetCoo_activate": 1,
+          "con_oveTSetCoo_u": 303.15
+        },
+        "reason": "BOPTEST_bestest_air__Zone1__fcu_cool (Zone1) exceeded its expected profile at 0.51 kW (+107% above expected 0.25 kW) at Mon 20:30 (after-hours / unscheduled) [recorded occupancy=0].",
+        "tag": "injected, synthetic"
+      }
+    ]
+  },
+  "fault_window_energy": {
+    "hvac_no_action_wh": 4680.69,
+    "hvac_with_action_wh": 385.67,
+    "hvac_no_fault_wh": 0.0,
+    "hvac_saved_wh": 4295.03,
+    "hvac_saved_pct": 91.76,
+    "whole_bldg_no_action_wh": 5506.29,
+    "whole_bldg_with_action_wh": 1211.27,
+    "whole_bldg_no_fault_wh": 825.6,
+    "whole_bldg_saved_wh": 4295.03,
+    "whole_bldg_saved_pct": 78.0
+  },
+  "rebound_48h_explanation": {
+    "fault_window_saved_wh": 4295.03,
+    "next_day_rebound_wh": 1126.04,
+    "net_48h_saved_wh": 3170.3,
+    "rebound_start_hour": "2024-07-16 08:00:00",
+    "rebound_end_hour": "2024-07-16 18:00:00",
+    "hourly_csv": "sandbox/boptest_demo/outputs/g5_hourly_hvac_wh.csv"
+  },
+  "episode_48h_and_boptest_kpi": {
+    "measured_hvac_no_action_kwh": 18.5508,
+    "measured_hvac_with_action_kwh": 15.3805,
+    "measured_hvac_no_fault_kwh": 15.1127,
+    "boptest_ener_tot_no_action_kwh": 18.5508,
+    "boptest_ener_tot_with_action_kwh": 15.3805,
+    "boptest_ener_tot_no_fault_kwh": 15.1127,
+    "measured_peak_hvac_w_no_action": 981.72,
+    "measured_peak_hvac_w_with_action": 981.72,
+    "measured_peak_hvac_w_no_fault": 981.72,
+    "measured_peak_bldg_w_no_action": 1807.32,
+    "measured_peak_bldg_w_with_action": 1807.32,
+    "measured_peak_bldg_w_no_fault": 1807.32,
+    "boptest_pele_tot_no_action_w": 981.73,
+    "boptest_pele_tot_with_action_w": 981.73,
+    "boptest_pele_tot_no_fault_w": 981.73,
+    "occupied_discomfort_kh_no_action": 1.8429,
+    "occupied_discomfort_kh_with_action": 1.9058,
+    "occupied_discomfort_kh_no_fault": 1.9122,
+    "boptest_tdis_tot_no_action": 0.9599,
+    "boptest_tdis_tot_with_action": 1.0175,
+    "boptest_tdis_tot_no_fault": 1.0232,
+    "discomfort_definition_comparison": {
+      "boptest_tdis_tot": "Continuous 30s trapezoidal integral over 48h for AirZoneTemperature[1] (1 zone) against exact instantaneous LowerSetp[1]/UpperSetp[1] (15-30 C unoccupied, 20-24 C during 08:00-18:00), normalized by len(sources_tdis)=1.",
+      "discrete_15min_estimate": "15-min bin-end indoor_temp_c compared against bin-start UpperSetp[1] where Occupancy[1]>0; the 18:00-18:15 coast-up bin pairs post-close 18:15 zone temp (~27.7/26.9 C) against 18:00 bound (24.0 C), adding ~1.66 K.h not counted in continuous BOPTEST tdis_tot."
+    },
+    "kpi_note": "Primary energy figures come from 15-min submeter measurements (W/Wh); BOPTEST /kpi ener_tot * 48 m2 tracks HVAC electric energy (fcu_cool + fcu_fan) and matches measured HVAC Wh. Thermal discomfort uses BOPTEST /kpi tdis_tot as primary because continuous sub-stepped bounds avoid 18:15 boundary artifact."
+  }
+}
